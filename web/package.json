@@ -1,0 +1,21 @@
+{
+  "name": "streamknockerz-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev:bar": "vite --mode bar",
+    "dev:host": "vite --mode host",
+    "build": "vite build",
+    "build:element": "vite build --outDir ../element/src/main/static --emptyOutDir"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

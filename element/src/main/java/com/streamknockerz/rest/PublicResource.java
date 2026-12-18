@@ -1,0 +1,83 @@
+package com.streamknockerz.rest;
+
+import com.streamknockerz.StreamKnockerzApplication;
+import com.streamknockerz.service.SignupService;
+import com.streamknockerz.service.StatsService;
+import com.streamknockerz.service.model.Candidate;
+import com.streamknockerz.service.model.EpisodeSummary;
+import com.streamknockerz.service.model.LeaderboardEntry;
+import dev.getelements.elements.sdk.ElementSupplier;
+import static dev.getelements.elements.sdk.jakarta.rs.AuthSchemes.SESSION_SECRET;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.MediaType;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The public, read-only surfaces (leaderboard, episode log, all-time stats) and the
+ * sign-up endpoint. The leaderboard scrolls the entire list — the season's board
+ * will grow past 100-200 names.
+ */
+@Tag(name = StreamKnockerzApplication.OPENAPI_TAG)
+@Path("/public")
+public class PublicResource {
+
+    @GET
+    @Path("/leaderboard")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(
+            summary = "The per-season leaderboard",
+            description = "One row per episode of the season, ranked by score. Defaults to the current season."
+    )
+    public List<LeaderboardEntry> leaderboard(@QueryParam("season") final Integer season) {
+        return statsService().leaderboard(season);
+    }
+
+    @GET
+    @Path("/episodes")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "The episode log", description = "Newest first; each guest links to a popup with their stats.")
+    public List<EpisodeSummary> episodes() {
+        return statsService().episodes();
+    }
+
+    @GET
+    @Path("/showstats")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "All-time show stats", description = "What rotates through the bar's NonGame mode.")
+    public Map<String, Object> showStats() {
+        return statsService().showStats();
+    }
+
+    @POST
+    @Path("/signup")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(
+            summary = "Request to be on the show",
+            description = "A Twitch streamer, signed in, requests to be a knock candidate for the current " +
+                    "season. One signup per season; a repeat just confirms.",
+            security = @SecurityRequirement(name = SESSION_SECRET)
+    )
+    public Candidate signup() {
+        return signupService().signup();
+    }
+
+    private StatsService statsService() {
+        return ElementSupplier.getElementLocal(PublicResource.class).get()
+                .getServiceLocator().getInstance(StatsService.class);
+    }
+
+    private SignupService signupService() {
+        return ElementSupplier.getElementLocal(PublicResource.class).get()
+                .getServiceLocator().getInstance(SignupService.class);
+    }
+
+}

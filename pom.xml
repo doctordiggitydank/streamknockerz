@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.streamknockerz</groupId>
+    <artifactId>parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>StreamKnockerz</name>
+    <description>StreamKnockerz — the weekly live Twitch game show. Server element (game brain, REST API) plus the Stream Bar and Host Panel web surfaces.</description>
+
+    <modules>
+        <module>api</module>
+        <module>element</module>
+    </modules>
+
+    <properties>
+        <encoding>UTF-8</encoding>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <!-- MUST MATCH the deployed host's runtime. Pinned to 3.8.4 to match the
+             deployment's chart-pinned instance (INSTANCE_ELEMENTS_VERSION).
+             Bump only together with the host upgrade (see fake-the-music-server's
+             note on GA-vs-rc compile mismatches). -->
+        <elements.version>3.8.4</elements.version>
+        <swagger.version>2.2.22</swagger.version>
+        <guice.version>7.0.0</guice.version>
+        <rs.api>4.0.0</rs.api>
+        <jakarta.websocket.version>2.1.0</jakarta.websocket.version>
+        <servlet.api>6.1.0</servlet.api>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.build.timestamp.format>yyyy-MM-dd'T'HH:mm:ss'Z'</maven.build.timestamp.format>
+        <api.classifier>${project.groupId}.api</api.classifier>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <!-- The BOM for Namazu Elements incorporates all the official SDK packages,
+                 provided with correct scope and version matching the requested version. -->
+            <dependency>
+                <groupId>dev.getelements.elements</groupId>
+                <artifactId>sdk-bom</artifactId>
+                <version>${elements.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.streamknockerz</groupId>
+                <artifactId>api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+    <repositories>
+        <repository>
+            <id>namazu</id>
+            <url>https://maven.namazustudios.com/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+</project>
