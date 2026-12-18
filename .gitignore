@@ -2,6 +2,7 @@ target/
 node_modules/
 dist/
 *.elm
+!maven-layout/**
 .idea/
 *.iml
 .DS_Store
