@@ -17,6 +17,17 @@
 @ElementDependency("dev.getelements.elements.sdk.dao")
 @ElementDependency("dev.getelements.elements.sdk.service")
 @ElementDependency("dev.getelements.elements.sdk.mongo")
+// The element classloader default-denies runtime classes, so every borrowed SDK
+// package is requested explicitly (the Guice loader builds the service locator
+// from these; java.net.http backs the Twitch directory; Jackson parses the
+// season's question import).
+@ElementPackageRequest("dev.getelements.elements.sdk.guice")
+@ElementPackageRequest("dev.getelements.elements.sdk.spi.guice")
+@ElementPackageRequest("java.net.http")
+@ElementPackageRequest("com.fasterxml.jackson")
+@ElementPackageRequest("com.fasterxml.jackson.core")
+@ElementPackageRequest("com.fasterxml.jackson.databind")
+@ElementPackageRequest("com.fasterxml.jackson.annotation")
 package com.streamknockerz;
 
 import com.streamknockerz.guice.GameModule;
@@ -27,5 +38,6 @@ import com.streamknockerz.service.SignupService;
 import com.streamknockerz.service.StatsService;
 import dev.getelements.elements.sdk.annotation.ElementDefinition;
 import dev.getelements.elements.sdk.annotation.ElementDependency;
+import dev.getelements.elements.sdk.annotation.ElementPackageRequest;
 import dev.getelements.elements.sdk.annotation.ElementService;
 import dev.getelements.elements.sdk.spi.guice.annotations.GuiceElementModule;

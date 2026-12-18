@@ -7,7 +7,7 @@
 
     <groupId>com.streamknockerz</groupId>
     <artifactId>parent</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.9</version>
     <packaging>pom</packaging>
 
     <name>StreamKnockerz</name>
@@ -26,7 +26,7 @@
              deployment's chart-pinned instance (INSTANCE_ELEMENTS_VERSION).
              Bump only together with the host upgrade (see fake-the-music-server's
              note on GA-vs-rc compile mismatches). -->
-        <elements.version>3.8.4</elements.version>
+        <elements.version>3.9.0</elements.version>
         <swagger.version>2.2.22</swagger.version>
         <guice.version>7.0.0</guice.version>
         <rs.api>4.0.0</rs.api>

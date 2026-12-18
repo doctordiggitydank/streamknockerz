@@ -5,6 +5,7 @@ import com.streamknockerz.rest.GameStateResource;
 import com.streamknockerz.rest.HostResource;
 import com.streamknockerz.rest.PublicResource;
 import com.streamknockerz.rest.QuestionAdminResource;
+import com.streamknockerz.rest.SkJsonProvider;
 import dev.getelements.elements.sdk.annotation.ElementDefaultAttribute;
 import dev.getelements.elements.sdk.annotation.ElementServiceExport;
 import dev.getelements.elements.sdk.annotation.ElementServiceImplementation;
@@ -44,6 +45,7 @@ public class StreamKnockerzApplication extends Application {
                 HostResource.class,
                 PublicResource.class,
                 QuestionAdminResource.class,
+                SkJsonProvider.class,
                 DefaultExceptionMapper.class
         );
     }

@@ -21,10 +21,11 @@ public interface HostService {
     /**
      * The caller's view of the roster. isHost=true only for the two hosts; the
      * website's host-only menu link and the Host Panel both drive off this.
+     * Resolves the signed-in caller internally.
      */
-    HostStatus status(User user);
+    HostStatus status();
 
-    /** The caller's Twitch login (read-only from claims/displayName), or null. */
+    /** The Twitch login of the given user (read-only from claims/displayName), or null. */
     String twitchLoginOf(User user);
 
     /** True when the signed-in user is one of the two hosts. */
@@ -36,8 +37,9 @@ public interface HostService {
     /**
      * Primary-only: set who the second host is (by Twitch login). Takes effect
      * immediately. Passing the current login keeps it; null clears the seat.
+     * Resolves the signed-in caller internally.
      */
-    HostStatus setSecondHost(User user, String login);
+    HostStatus setSecondHost(String login);
 
     /** True when the login is one of the two hosts. */
     boolean isLoginHost(String twitchLogin);

@@ -65,7 +65,8 @@ public class StandardHostService implements HostService {
     }
 
     @Override
-    public HostStatus status(final User user) {
+    public HostStatus status() {
+        final User user = userService.getCurrentUser();
         final String login = twitchLoginOf(user);
         final String second = secondHostLogin();
         final boolean isHost = login != null && (login.equals(primaryLogin) || login.equals(second));
@@ -154,7 +155,8 @@ public class StandardHostService implements HostService {
     }
 
     @Override
-    public HostStatus setSecondHost(final User user, final String login) {
+    public HostStatus setSecondHost(final String login) {
+        final User user = userService.getCurrentUser();
         if (!isPrimary(user)) {
             throw new ForbiddenException("Only the primary host can set the second host.");
         }
@@ -176,7 +178,7 @@ public class StandardHostService implements HostService {
                 .append(PRIMARY_KEY, primaryLogin)
                 .append(SECOND_KEY, normalized);
         collection.replaceOne(new Document("_id", ROSTER_ID), doc, new ReplaceOptions().upsert(true));
-        return status(user);
+        return status();
     }
 
     private String secondHostLogin() {

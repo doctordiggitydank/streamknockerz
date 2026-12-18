@@ -140,6 +140,7 @@ public class StandardGameStateService implements GameStateService {
         final Document doc = loadState();
         requirePhase(doc, GameState.Phase.LOBBY);
         startSegment(doc, 1);
+        saveState(doc);
         return toView(doc);
     }
 
@@ -359,9 +360,10 @@ public class StandardGameStateService implements GameStateService {
 
     // ------------------------------------------------------------- state machine
 
-    /** Steps the machine past any elapsed deadline; safe to call on every read. */
+    /** Steps the machine past any elapsed deadline; safe to call on every read. Saves when it moves. */
     private void lazyAdvance(final Document doc) {
         if (doc.getBoolean("paused", false)) return; // frozen while paused
+        boolean dirty = false;
         for (int guard = 0; guard < 12; guard++) {
             final long now = now();
             final String phase = doc.getString("phase");
@@ -373,34 +375,39 @@ public class StandardGameStateService implements GameStateService {
             if (GameState.Phase.SEGMENT.name().equals(phase)) {
                 if (advanceAt != null && now >= advanceAt) {
                     advanceQuestion(doc); // the reveal is over; the next question shows
+                    dirty = true;
                     continue;
                 }
                 if (endsAt != null && now >= endsAt) {
                     endSegment(doc, "TIMER");
+                    dirty = true;
                     continue;
                 }
-                return;
+                break;
             }
             if (GameState.Phase.TRANSITION.name().equals(phase)) {
                 if (transitionEndsAt != null && now >= transitionEndsAt) {
                     // The bar is back in the new palette; the 5-second countdown plays.
                     doc.put("phase", GameState.Phase.COUNTDOWN.name());
                     doc.put("countdownEndsAt", now + COUNTDOWN_MS);
+                    dirty = true;
                     continue;
                 }
-                return;
+                break;
             }
             if (GameState.Phase.COUNTDOWN.name().equals(phase)) {
                 if (countdownEndsAt != null && now >= countdownEndsAt) {
                     // The timer fires automatically — the round's music (played by the
                     // hosts, in OBS or the bar) is the on-air signifier it began.
                     startSegment(doc, doc.getInteger("segmentIndex", 0) + 1);
+                    dirty = true;
                     continue;
                 }
-                return;
+                break;
             }
-            return; // LOBBY (waits for beginRounds), CELEBRATION (waits for guestLeft)
+            break; // LOBBY (waits for beginRounds), CELEBRATION (waits for guestLeft)
         }
+        if (dirty) saveState(doc);
     }
 
     private void startSegment(final Document doc, final int segmentIndex) {

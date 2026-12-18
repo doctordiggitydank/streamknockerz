@@ -7,11 +7,11 @@
     <parent>
         <groupId>com.streamknockerz</groupId>
         <artifactId>parent</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.9</version>
     </parent>
 
     <artifactId>element</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.9</version>
 
     <name>StreamKnockerz Element</name>
     <description>The game brain, REST API, and static surfaces (Stream Bar + Host Panel) for StreamKnockerz.</description>
@@ -45,6 +45,17 @@
             <groupId>dev.getelements.elements</groupId>
             <artifactId>sdk-spi-guice</artifactId>
         </dependency>
+        <!--
+            The service-locator module (GuiceServiceLocatorModule et al.). The runtime
+            ships it, but the element classloader's delegation chain is deliberately
+            deny-by-default — bundling it here (granted via @ElementPackageRequest in
+            package-info.java) keeps the element self-sufficient on any host.
+        -->
+        <dependency>
+            <groupId>dev.getelements.elements</groupId>
+            <artifactId>sdk-guice</artifactId>
+            <scope>compile</scope>
+        </dependency>
         <!-- The Jakarta RS Support -->
         <dependency>
             <groupId>dev.getelements.elements</groupId>
@@ -69,6 +80,60 @@
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-jaxrs2-jakarta</artifactId>
+            <exclusions>
+                <!--
+                    Jackson rides the RUNTIME (/opt/elements/lib) and is deliberately NOT
+                    bundled — a bundled copy conflicts with the runtime's shared ObjectMapper
+                    (VerifyError inside JavaTimeModule when the Jersey provider inits).
+                    See fake-the-music's package-info note; same rule here.
+                -->
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.core</groupId>
+                    <artifactId>jackson-databind</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.core</groupId>
+                    <artifactId>jackson-core</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.core</groupId>
+                    <artifactId>jackson-annotations</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.datatype</groupId>
+                    <artifactId>jackson-datatype-jsr310</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
+                    <artifactId>jackson-jakarta-rs-json-provider</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
+                    <artifactId>jackson-jakarta-rs-base</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.dataformat</groupId>
+                    <artifactId>jackson-dataformat-yaml</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.module</groupId>
+                    <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!--
+            Jackson itself: provided — the runtime supplies it. Declared explicitly so
+            the compiler sees it while the packager keeps it OUT of lib/.
+        -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+            <scope>provided</scope>
         </dependency>
         <!--
             Raw MongoDB driver access (game state, questions, episodes, signups, roster).
