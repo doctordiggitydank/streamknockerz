@@ -23,8 +23,12 @@ public class StandardStatsService implements StatsService {
     private final QuestionService questionService;
     private final TwitchDirectoryService twitchDirectory;
 
-    /** The previous Friends pick — consecutive spotlight slots never repeat a streamer. */
-    private volatile String lastFriendLogin;
+    /**
+     * The previous Friends pick — consecutive spotlight slots never repeat a
+     * streamer. CLASS-level on purpose: the services are instantiated per request
+     * (unscoped bindings), so an instance field would reset every call.
+     */
+    private static volatile String lastFriendLogin;
 
     @Inject
     public StandardStatsService(
@@ -121,32 +125,63 @@ public class StandardStatsService implements StatsService {
         return stats;
     }
 
+    /**
+     * The operator's fallback pool for the Friends spotlight: featured until the
+     * season board has names on it. Real Twitch channels — the tile resolves
+     * their display name, avatar, and banner live (and caches them).
+     */
+    private static final List<String> FALLBACK_FRIENDS = List.of(
+            "anxietytonight", "aisoothsayer", "smoka_tidepod", "blembily",
+            "heatherbizzo", "savorysailor");
+
     @Override
     public Map<String, Object> randomFriend() {
         final var rows = leaderboard(questionService.currentSeason());
-        if (rows.isEmpty()) return Map.of();
-
-        // Random, but never the same streamer twice in a row when the board can
-        // offer a different one — the spotlight slot comes around every cycle.
-        final var random = java.util.concurrent.ThreadLocalRandom.current();
-        LeaderboardEntry pick = rows.get(random.nextInt(rows.size()));
-        if (rows.size() > 1) {
-            for (int tries = 0; tries < 8 && pick.twitchLogin() != null
-                    && pick.twitchLogin().equals(lastFriendLogin); tries++) {
-                pick = rows.get(random.nextInt(rows.size()));
-            }
-        }
-        lastFriendLogin = pick.twitchLogin();
-
         final Map<String, Object> friend = new LinkedHashMap<>();
-        friend.put("displayName", pick.displayName());
-        friend.put("twitchLogin", pick.twitchLogin());
-        friend.put("twitchUrl", "https://www.twitch.tv/" + pick.twitchLogin());
-        friend.put("avatarUrl", pick.imageUrl());
-        friend.put("bannerUrl", twitchDirectory.bannerOf(pick.twitchLogin()));
-        friend.put("totalScore", pick.totalScore());
-        friend.put("season", pick.season());
-        friend.put("episodeNumber", pick.episodeNumber());
+        final var random = java.util.concurrent.ThreadLocalRandom.current();
+        String login;
+        String displayName = null;
+        String avatarUrl = null;
+
+        if (rows.isEmpty()) {
+            // No names on the board yet: rotate the fallback pool instead —
+            // no-repeat across consecutive calls, same as the leaderboard path.
+            login = FALLBACK_FRIENDS.get(random.nextInt(FALLBACK_FRIENDS.size()));
+            if (FALLBACK_FRIENDS.size() > 1) {
+                for (int tries = 0; tries < 8 && login.equals(lastFriendLogin); tries++) {
+                    login = FALLBACK_FRIENDS.get(random.nextInt(FALLBACK_FRIENDS.size()));
+                }
+            }
+            final var profile = twitchDirectory.profile(login);
+            if (profile != null) {
+                displayName = profile.displayName();
+                avatarUrl = profile.imageUrl();
+            }
+        } else {
+            // Random, but never the same streamer twice in a row when the board
+            // can offer a different one — the spotlight slot comes around every cycle.
+            LeaderboardEntry pick = rows.get(random.nextInt(rows.size()));
+            if (rows.size() > 1) {
+                for (int tries = 0; tries < 8 && pick.twitchLogin() != null
+                        && pick.twitchLogin().equals(lastFriendLogin); tries++) {
+                    pick = rows.get(random.nextInt(rows.size()));
+                }
+            }
+            lastFriendLogin = pick.twitchLogin();
+            login = pick.twitchLogin();
+            displayName = pick.displayName();
+            avatarUrl = pick.imageUrl();
+            friend.put("totalScore", pick.totalScore());
+            friend.put("season", pick.season());
+            friend.put("episodeNumber", pick.episodeNumber());
+        }
+
+        lastFriendLogin = login;
+        friend.put("displayName", displayName != null ? displayName : login);
+        friend.put("twitchLogin", login);
+        friend.put("twitchUrl", "https://www.twitch.tv/" + login);
+        friend.put("avatarUrl", avatarUrl);
+        friend.put("bannerUrl", twitchDirectory.bannerOf(login));
         return friend;
     }
 

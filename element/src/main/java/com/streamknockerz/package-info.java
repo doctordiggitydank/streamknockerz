@@ -28,6 +28,7 @@
 @ElementPackageRequest("com.fasterxml.jackson")
 @ElementPackageRequest("com.fasterxml.jackson.core")
 @ElementPackageRequest("com.fasterxml.jackson.databind")
+@ElementPackageRequest("com.fasterxml.jackson.databind.node")
 @ElementPackageRequest("com.fasterxml.jackson.annotation")
 package com.streamknockerz;
 

@@ -225,9 +225,11 @@ function FriendsTile() {
             <>
               <div className="ng-promo-title">{friend.displayName}</div>
               <div className="ng-friend-url">Twitch.tv/{friend.twitchLogin}</div>
-              <div className="ng-friend-stat">
-                Score {friend.totalScore} · Season {friend.season}, Episode {String(friend.episodeNumber).padStart(2, '0')}
-              </div>
+              {friend.totalScore != null
+                ? <div className="ng-friend-stat">
+                    Score {friend.totalScore} · Season {friend.season}, Episode {String(friend.episodeNumber).padStart(2, '0')}
+                  </div>
+                : <div className="ng-friend-stat">Future friend — sign up at StreamKnockerz.com</div>}
             </>
           ) : (
             <>

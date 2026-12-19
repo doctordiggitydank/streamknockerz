@@ -8,11 +8,11 @@
     <parent>
         <groupId>com.streamknockerz</groupId>
         <artifactId>parent</artifactId>
-        <version>1.0.25</version>
+        <version>1.0.30</version>
     </parent>
 
     <artifactId>api</artifactId>
-    <version>1.0.25</version>
+    <version>1.0.30</version>
 
     <name>StreamKnockerz API</name>
     <description>Service interfaces and DTOs for the StreamKnockerz element.</description>
