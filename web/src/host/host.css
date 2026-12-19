@@ -1,18 +1,20 @@
-/* Host Panel — The Game Begins palette (#17ffc4 #cc17ff #6917d0 #ff1791 #17ffee),
-   clean, modern, stylish. */
+/* Host Panel — the NonGame palette (#ff00c1 #9600ff #4900ff #00b8ff #00fff9),
+   at the same visual weight the bar wears it: glowing panels, bright edges. */
 
 :root {
-  --gb0: #17ffc4; --gb1: #cc17ff; --gb2: #6917d0; --gb3: #ff1791; --gb4: #17ffee;
+  /* Named after the original Game-Begins slots for history; the values are the
+     NonGame palette per the bar's applyPalette mapping (c0 = deep pink, cHot =
+     brightest = edge color). */
+  --gb0: #ff00c1; --gb1: #00b8ff; --gb2: #9600ff; --gb3: #4900ff; --gb4: #00fff9;
   --ink: #f2fbf9; --ink-dim: rgba(242, 251, 249, 0.65);
   --bg: #0c0812;
-  /* Panel intensities match the bar's The Game Begins (lobby) treatment:
-     the same colors at the same visual weight — glowing panels, bright edges. */
-  --panel: rgba(23, 255, 196, 0.18);
-  --panel2: rgba(23, 255, 196, 0.26);
-  --edge: rgba(23, 255, 238, 0.6);
-  --edge2: rgba(204, 23, 255, 0.5);
-  --hot: #17ffc4;
-  --hot2: #cc17ff;
+  --panel: rgba(255, 0, 193, 0.18);
+  --panel2: rgba(255, 0, 193, 0.26);
+  --edge: rgba(0, 255, 249, 0.6);
+  --edge2: rgba(150, 0, 255, 0.5);
+  --hot: #00fff9;
+  --hot2: #ff00c1;
+  /* Semantic, not palette: delete/danger keeps its own hot pink-red. */
   --danger: #ff1791;
 }
 
@@ -20,10 +22,10 @@
 html, body { margin: 0; padding: 0; }
 body {
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  /* The lobby's glow treatment: strong palette radials over the dark base. */
+  /* The NonGame treatment: magenta + cyan glows over the dark base. */
   background:
-    radial-gradient(1100px 560px at 90% -10%, rgba(204, 23, 255, 0.22), transparent 65%),
-    radial-gradient(900px 480px at 0% 110%, rgba(23, 255, 196, 0.16), transparent 60%),
+    radial-gradient(1100px 560px at 90% -10%, rgba(255, 0, 193, 0.2), transparent 65%),
+    radial-gradient(900px 480px at 0% 110%, rgba(0, 255, 249, 0.12), transparent 60%),
     var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -62,14 +64,14 @@ body {
   text-transform: uppercase; color: var(--ink-dim); margin: 14px 0 6px; }
 .hp-input { width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--edge);
   border-radius: 10px; color: var(--ink); padding: 11px 14px; font-size: 16px; outline: none; }
-.hp-input:focus { border-color: var(--gb0); box-shadow: 0 0 0 3px rgba(23,255,196,0.15); }
+.hp-input:focus { border-color: var(--gb0); box-shadow: 0 0 0 3px rgba(255,0,193,0.15); }
 
 .hp-btn { appearance: none; border: 1px solid var(--edge); background: var(--panel2);
   color: var(--ink); border-radius: 10px; padding: 11px 16px; font-size: 15px; font-weight: 800;
   cursor: pointer; transition: all 0.15s ease; text-decoration: none; display: inline-block; text-align: center; }
 .hp-btn:hover { border-color: var(--gb0); transform: translateY(-1px); }
 .hp-btn.primary { background: linear-gradient(95deg, var(--gb0), var(--gb4)); color: #062018; border: none;
-  box-shadow: 0 6px 24px rgba(23, 255, 196, 0.35); }
+  box-shadow: 0 6px 24px rgba(255, 0, 193, 0.35); }
 .hp-btn.primary:hover { filter: brightness(1.08); }
 .hp-btn.warn { border-color: rgba(255, 209, 102, 0.6); color: #ffd166; }
 .hp-btn.danger { border-color: rgba(255, 23, 145, 0.6); color: var(--danger); }
@@ -105,7 +107,7 @@ body {
   border-radius: 10px; padding: 10px 6px; font-weight: 800; font-size: 14px; cursor: pointer; }
 .hp-chip.on.mild { border-color: #2bbb24; color: #7dff70; background: rgba(43,187,36,0.12); }
 .hp-chip.on.spicy { border-color: #c21515; color: #ff5f57; background: rgba(194,21,21,0.12); }
-.hp-chip.on.extra_spicy { border-color: var(--gb1); color: #ff7ce4; background: rgba(204,23,255,0.15);
+.hp-chip.on.extra_spicy { border-color: #ff00c1; color: #ff7ce4; background: linear-gradient(90deg, rgba(255,0,193,0.25), rgba(0,184,255,0.25));
   animation: huepulse 1.8s ease-in-out infinite; }
 @keyframes huepulse { 0%,100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(40deg); } }
 
