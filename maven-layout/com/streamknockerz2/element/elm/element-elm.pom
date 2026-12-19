@@ -3,6 +3,6 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.streamknockerz2</groupId>
     <artifactId>element</artifactId>
-    <version>1.0.17.elm</version>
+    <version>1.0.18.elm</version>
     <packaging>elm</packaging>
 </project>
