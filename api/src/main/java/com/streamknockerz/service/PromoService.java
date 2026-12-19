@@ -9,6 +9,7 @@ import java.util.List;
  * by the hosts from the Host Panel. The 20-second-per-slot rotation and the
  * arranged order live client-side on the bar; this service owns the roster.
  */
+@dev.getelements.elements.sdk.annotation.ElementServiceExport
 public interface PromoService {
 
     /** Active promos in their arranged order (public — the bar's rotation). */

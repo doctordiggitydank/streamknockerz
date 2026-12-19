@@ -23,7 +23,7 @@ published in this repo's `maven-repo` branch as a Maven-layout repository:
 - **Repository URL (for the API path):**
   `https://raw.githubusercontent.com/doctordiggitydank/streamknockerz/maven-repo/maven-layout`
 
-Verify the download: SHA-1 = `bbd7f239dca7f6d11255f0c13945382e8421c4dd`.
+Verify the download: SHA-1 = `ca080c25317ee996abad16c98859bbb130f2b927`.
 
 ---
 
