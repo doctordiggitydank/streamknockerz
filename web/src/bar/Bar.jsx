@@ -144,15 +144,10 @@ function NonGame({ state }) {
       <div className="ng-left">
         <div className="ng-brand">
           <img src="img/showlogo.png" alt="" className="ng-logo" />
-          <div>
-            <div className="ng-title">StreamKnockerz</div>
-            <div className="ng-tag">The weekly live game show that knocks on YOUR stream.</div>
-          </div>
+          <div className="ng-tag">The weekly Twitch game show that KNOCKS.</div>
         </div>
         <div className="ng-what">
-          <span className="ng-what-head">What is this?</span> Two hosts knock on a live
-          channel with StreamTogether and put the streamer through six wild rounds —
-          trivia, animal karaoke, burning bridges and more. Want on? Sign up on the site.
+          <span className="ng-what-head">What is this?</span> The StreamKnockerz knock on a live channel with StreamTogether and put the streamer through six wild rounds! Trivia, Gossip, and more! It only takes fifteen minutes! Want on? Sign up at StreamKnockerz.com
         </div>
       </div>
       <div className="ng-promo" key={promo.title}>

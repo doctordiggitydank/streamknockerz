@@ -26,7 +26,7 @@ export function Starfield() {
       amp: rand(0.08, 0.35),           // twinkle depth
       twinkle: rand(0.4, 1.6),         // twinkle speed, rad/s
       phase: rand(0, Math.PI * 2),
-      drift: rand(2, 7),               // px/s, gentle leftward
+      drift: rand(5, 14),              // px/s, gentle leftward — noticeable if you watch, never distracting
       tint: Math.random() < 0.82 ? '#ffffff' : (Math.random() < 0.5 ? '#9fd0ff' : '#c9a7ff'),
     }))
 
