@@ -2,11 +2,13 @@ package com.streamknockerz.guice;
 
 import com.streamknockerz.service.GameStateService;
 import com.streamknockerz.service.HostService;
+import com.streamknockerz.service.PromoService;
 import com.streamknockerz.service.QuestionService;
 import com.streamknockerz.service.SignupService;
 import com.streamknockerz.service.StatsService;
 import com.streamknockerz.service.StandardGameStateService;
 import com.streamknockerz.service.StandardHostService;
+import com.streamknockerz.service.StandardPromoService;
 import com.streamknockerz.service.StandardQuestionService;
 import com.streamknockerz.service.StandardSignupService;
 import com.streamknockerz.service.StandardStatsService;
@@ -39,6 +41,11 @@ public class GameModule extends PrivateModule {
 
         bind(StatsService.class).to(StandardStatsService.class);
         expose(StatsService.class);
+
+        bind(PromoService.class).to(StandardPromoService.class);
+        expose(PromoService.class);
+        // The concrete type is injected for the host-gate (requireHost).
+        bind(StandardPromoService.class);
 
         // A concrete helper, not an exported service: reads Twitch's public profile
         // pages (display name, avatar, live-now flag) for the guest identity and the

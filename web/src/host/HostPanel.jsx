@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { get, post, sessionSecret, cachedUser } from '../shared/api.js'
+import { get, post, put, del, sessionSecret, cachedUser } from '../shared/api.js'
 import { useGameState } from '../shared/useGameState.js'
 import { SEGMENT_LABEL, PALETTES } from '../shared/palettes.js'
 import { play, primeAudio } from '../shared/sound.js'
@@ -109,6 +109,7 @@ export function HostPanel() {
 
           <section className="hp-column hp-right">
             <ScoreCard state={state} act={act} />
+            <PromosCard toast={showToast} />
             <ChatCard login={status.twitchLogin} />
           </section>
         </main>
@@ -396,6 +397,94 @@ function CandidatesCard({ candidates }) {
             {c.liveUnknown && <span className="hp-dim" title="Twitch couldn't tell us">live?</span>}
           </div>
         ))}
+      </div>
+    </div>
+  )
+}
+
+/**
+ * The NonGame promo manager (design: "a page where I can manage them myself").
+ * The bar cycles these in the arranged order — 20 seconds each, NonGame only.
+ * An image URL dresses the tile; without one the tile stays a text card.
+ */
+function PromosCard({ toast }) {
+  const [promos, setPromos] = useState(null)
+  const [form, setForm] = useState({ title: '', tag: '', imageUrl: '' })
+  const [busy, setBusy] = useState(false)
+
+  const load = async () => {
+    try { setPromos(await get('/promos')) } catch { /* not signed in as a host yet */ }
+  }
+
+  useEffect(() => { load() }, [])
+
+  const run = async (fn, ok) => {
+    setBusy(true)
+    try {
+      await fn()
+      await load()
+      if (ok) toast(ok)
+    } catch (e) {
+      toast(e.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const move = async (index, delta) => {
+    const ids = promos.map(p => p.id)
+    const j = index + delta
+    if (j < 0 || j >= ids.length) return
+    ;[ids[index], ids[j]] = [ids[j], ids[index]]
+    await run(() => put('/promos/reorder', { ids }))
+  }
+
+  const add = async () => {
+    if (!form.title.trim()) { toast('A promo needs a title.'); return }
+    await run(async () => {
+      await post('/promos', form)
+      setForm({ title: '', tag: '', imageUrl: '' })
+    }, 'Promo added — it joins the end of the rotation.')
+  }
+
+  const toggle = (p) => run(() => put(`/promos/${p.id}`, { active: !p.active }))
+  const remove = (p) => run(() => del(`/promos/${p.id}`), `Removed "${p.title}".`)
+
+  return (
+    <div className="hp-card">
+      <div className="hp-card-title">Promos</div>
+      <p className="hp-dim">What the bar rotates in NonGame mode — 20 seconds each, in this order.</p>
+      {promos == null && <p className="hp-dim">Loading…</p>}
+      {promos != null && promos.length === 0 && <p className="hp-dim">Empty — the bar falls back to its built-in slate.</p>}
+      {promos != null && promos.length > 0 && (
+        <div className="hp-promos">
+          {promos.map((p, i) => (
+            <div key={p.id} className={'hp-promo' + (p.active ? '' : ' off')}>
+              <span className="hp-promo-n">{i + 1}</span>
+              <span className="hp-promo-main">
+                <span className="hp-promo-title">{p.title}{p.imageUrl ? ' 🖼' : ''}</span>
+                {p.tag && <span className="hp-promo-tag">{p.tag}</span>}
+              </span>
+              <span className="hp-promo-actions">
+                <button className="hp-btn ghost" disabled={busy || i === 0} onClick={() => move(i, -1)} title="Up">▲</button>
+                <button className="hp-btn ghost" disabled={busy || i === promos.length - 1} onClick={() => move(i, 1)} title="Down">▼</button>
+                <button className="hp-btn ghost" disabled={busy} onClick={() => toggle(p)} title={p.active ? 'Hide from rotation' : 'Show in rotation'}>
+                  {p.active ? '●' : '○'}
+                </button>
+                <button className="hp-btn danger" disabled={busy} onClick={() => remove(p)} title="Delete">×</button>
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="hp-promo-add">
+        <input className="hp-input" placeholder="Title" value={form.title}
+          onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
+        <input className="hp-input" placeholder="Tagline (optional)" value={form.tag}
+          onChange={e => setForm(f => ({ ...f, tag: e.target.value }))} />
+        <input className="hp-input" placeholder="Image URL (optional — dresses the tile)" value={form.imageUrl}
+          onChange={e => setForm(f => ({ ...f, imageUrl: e.target.value }))} />
+        <button className="hp-btn primary wide" disabled={busy} onClick={add}>Add promo</button>
       </div>
     </div>
   )

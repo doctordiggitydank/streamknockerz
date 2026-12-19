@@ -114,17 +114,24 @@ function contentFor(state, error, refresh) {
 function NonGame({ state }) {
   const [stats, setStats] = useState(null)
   const [board, setBoard] = useState([])
+  const [promos, setPromos] = useState(null)
   const [promoIndex, setPromoIndex] = useState(0)
 
   useEffect(() => {
     let live = true
     const load = async () => {
       try {
-        const [s, b] = await Promise.all([
+        const [s, b, p] = await Promise.all([
           fetch(api() + '/public/showstats').then(r => r.json()),
           fetch(api() + '/public/leaderboard').then(r => r.json()),
+          fetch(api() + '/public/promos').then(r => r.json()).catch(() => null),
         ])
-        if (live) { setStats(s); setBoard(b) }
+        if (live) {
+          setStats(s)
+          setBoard(b)
+          // The host-managed roster; empty or unreachable falls back to the built-in slate.
+          setPromos(Array.isArray(p) && p.length ? p : null)
+        }
       } catch { /* the bar never breaks over stats */ }
     }
     load()
@@ -137,7 +144,8 @@ function NonGame({ state }) {
     return () => clearInterval(t)
   }, [])
 
-  const promo = PROMOS[promoIndex % PROMOS.length]
+  const roster = promos ?? PROMOS
+  const promo = roster[promoIndex % roster.length]
 
   return (
     <div className="sk-fill nongame">
@@ -149,7 +157,8 @@ function NonGame({ state }) {
           <span className="ng-what-head">What is this?</span> The StreamKnockerz knock on a live channel with StreamTogether and put the streamer through six wild rounds! Trivia, Gossip, and more! It only takes fifteen minutes! Want on? Sign up at StreamKnockerz.com
         </div>
       </div>
-      <div className="ng-promo" key={promo.title}>
+      <div className="ng-promo" key={promoIndex} style={promo.imageUrl ? { backgroundImage: `url(${promo.imageUrl})` } : undefined}>
+        {promo.imageUrl && <div className="ng-promo-scrim" />}
         <div className="ng-promo-label">Featured on the board</div>
         <div className="ng-promo-title">{promo.title}</div>
         <div className="ng-promo-tag">{promo.tag}</div>

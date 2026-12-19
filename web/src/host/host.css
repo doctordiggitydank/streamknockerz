@@ -72,6 +72,26 @@ body {
 .hp-btn.ghost { background: transparent; }
 .hp-btn.wide { width: 100%; margin-top: 14px; }
 .hp-btn:disabled { opacity: 0.5; cursor: wait; }
+
+/* ---------------------------------------------------------------- Promos */
+
+.hp-promos { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 4px; }
+.hp-promo { display: flex; align-items: center; gap: 10px; padding: 7px 10px;
+  border-radius: 10px; background: var(--panel2); border: 1px solid transparent; }
+.hp-promo:hover { border-color: var(--edge); }
+.hp-promo.off { opacity: 0.45; }
+.hp-promo-n { font-weight: 900; color: var(--hot); width: 22px; text-align: right; flex-shrink: 0; }
+.hp-promo-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hp-promo-title { font-weight: 800; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hp-promo-tag { font-size: 12px; color: var(--ink-dim);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hp-promo-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.hp-promo-actions .hp-btn { padding: 3px 8px; font-size: 12px; line-height: 1.2; }
+.hp-promo-add { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.hp-input { appearance: none; border: 1px solid var(--edge); background: var(--panel2);
+  color: inherit; border-radius: 10px; padding: 9px 12px; font-size: 14px; font-family: inherit; }
+.hp-input::placeholder { color: rgba(244,242,251,0.4); }
+.hp-input:focus { outline: none; border-color: var(--gb0); }
 .hp-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .hp-btn-grid .hp-btn.primary { grid-column: span 1; }
 

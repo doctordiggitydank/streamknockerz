@@ -3,6 +3,7 @@ package com.streamknockerz;
 import com.streamknockerz.rest.GameResource;
 import com.streamknockerz.rest.GameStateResource;
 import com.streamknockerz.rest.HostResource;
+import com.streamknockerz.rest.PromoResource;
 import com.streamknockerz.rest.PublicResource;
 import com.streamknockerz.rest.QuestionAdminResource;
 import com.streamknockerz.rest.SkJsonProvider;
@@ -43,6 +44,7 @@ public class StreamKnockerzApplication extends Application {
                 GameStateResource.class,
                 GameResource.class,
                 HostResource.class,
+                PromoResource.class,
                 PublicResource.class,
                 QuestionAdminResource.class,
                 SkJsonProvider.class,

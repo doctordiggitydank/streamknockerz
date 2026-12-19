@@ -1,11 +1,13 @@
 package com.streamknockerz.rest;
 
 import com.streamknockerz.StreamKnockerzApplication;
+import com.streamknockerz.service.PromoService;
 import com.streamknockerz.service.SignupService;
 import com.streamknockerz.service.StatsService;
 import com.streamknockerz.service.model.Candidate;
 import com.streamknockerz.service.model.EpisodeSummary;
 import com.streamknockerz.service.model.LeaderboardEntry;
+import com.streamknockerz.service.model.Promo;
 import dev.getelements.elements.sdk.ElementSupplier;
 import static dev.getelements.elements.sdk.jakarta.rs.AuthSchemes.SESSION_SECRET;
 import io.swagger.v3.oas.annotations.Operation;
@@ -57,6 +59,14 @@ public class PublicResource {
         return statsService().showStats();
     }
 
+    @GET
+    @Path("/promos")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "The active promo rotation", description = "The bar cycles these in NonGame mode, 20 seconds each, in the arranged order.")
+    public List<Promo> promos() {
+        return promoService().active();
+    }
+
     @POST
     @Path("/signup")
     @Produces(MediaType.APPLICATION_JSON)
@@ -73,6 +83,11 @@ public class PublicResource {
     private StatsService statsService() {
         return ElementSupplier.getElementLocal(PublicResource.class).get()
                 .getServiceLocator().getInstance(StatsService.class);
+    }
+
+    private PromoService promoService() {
+        return ElementSupplier.getElementLocal(PublicResource.class).get()
+                .getServiceLocator().getInstance(PromoService.class);
     }
 
     private SignupService signupService() {

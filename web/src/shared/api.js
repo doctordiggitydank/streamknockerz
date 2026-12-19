@@ -61,3 +61,31 @@ export async function post(path, body) {
   }
   return res.json()
 }
+
+export async function put(path, body) {
+  const res = await fetch(API_BASE + path, {
+    method: 'PUT',
+    headers: headers(body ? { 'Content-Type': 'application/json' } : {}),
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  if (!res.ok) {
+    let detail = res.statusText
+    try { detail = (await res.json()).errorMessage || detail } catch { /* shape varies */ }
+    const err = new Error(detail)
+    err.status = res.status
+    throw err
+  }
+  return res.json()
+}
+
+export async function del(path) {
+  const res = await fetch(API_BASE + path, { method: 'DELETE', headers: headers() })
+  if (!res.ok) {
+    let detail = res.statusText
+    try { detail = (await res.json()).errorMessage || detail } catch { /* shape varies */ }
+    const err = new Error(detail)
+    err.status = res.status
+    throw err
+  }
+  return res.json()
+}
