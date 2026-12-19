@@ -14,6 +14,7 @@
 @ElementService(QuestionService.class)
 @ElementService(SignupService.class)
 @ElementService(StatsService.class)
+@ElementService(PromoService.class)
 @ElementDependency("dev.getelements.elements.sdk.dao")
 @ElementDependency("dev.getelements.elements.sdk.service")
 @ElementDependency("dev.getelements.elements.sdk.mongo")
@@ -33,6 +34,7 @@ package com.streamknockerz;
 import com.streamknockerz.guice.GameModule;
 import com.streamknockerz.service.GameStateService;
 import com.streamknockerz.service.HostService;
+import com.streamknockerz.service.PromoService;
 import com.streamknockerz.service.QuestionService;
 import com.streamknockerz.service.SignupService;
 import com.streamknockerz.service.StatsService;
