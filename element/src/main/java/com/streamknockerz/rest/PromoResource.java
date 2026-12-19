@@ -54,7 +54,8 @@ public class PromoResource {
                 (String) body.get("title"),
                 (String) body.get("tag"),
                 (String) body.get("imageUrl"),
-                body.get("active") == null || (Boolean) body.get("active")
+                body.get("active") == null || (Boolean) body.get("active"),
+                Boolean.TRUE.equals(body.get("spotlight"))
         );
     }
 
@@ -73,7 +74,8 @@ public class PromoResource {
                 (String) body.get("title"),
                 (String) body.get("tag"),
                 (String) body.get("imageUrl"),
-                (Boolean) body.get("active")
+                (Boolean) body.get("active"),
+                (Boolean) body.get("spotlight")
         );
     }
 

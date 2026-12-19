@@ -19,10 +19,10 @@ public interface PromoService {
     List<Promo> all();
 
     /** Creates a promo, appended to the end of the order. */
-    Promo create(String title, String tag, String imageUrl, boolean active);
+    Promo create(String title, String tag, String imageUrl, boolean active, boolean spotlight);
 
     /** Updates a promo's fields (null leaves a field unchanged). */
-    Promo update(String id, String title, String tag, String imageUrl, Boolean active);
+    Promo update(String id, String title, String tag, String imageUrl, Boolean active, Boolean spotlight);
 
     /** Deletes a promo by id. */
     void delete(String id);

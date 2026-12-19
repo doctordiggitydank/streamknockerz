@@ -158,10 +158,14 @@ function NonGame({ state }) {
         </div>
       </div>
       <div className="ng-promo" key={promoIndex} style={promo.imageUrl ? { backgroundImage: `url(${promo.imageUrl})` } : undefined}>
-        {promo.imageUrl && <div className="ng-promo-scrim" />}
-        <div className="ng-promo-label">Featured on the board</div>
-        <div className="ng-promo-title">{promo.title}</div>
-        <div className="ng-promo-tag">{promo.tag}</div>
+        {promo.spotlight
+          ? <FriendsTile />
+          : <>
+              {promo.imageUrl && <div className="ng-promo-scrim" />}
+              <div className="ng-promo-label">Featured on the board</div>
+              <div className="ng-promo-title">{promo.title}</div>
+              <div className="ng-promo-tag">{promo.tag}</div>
+            </>}
       </div>
       <div className="ng-right">
         <div className="ng-stats">
@@ -180,6 +184,60 @@ function Stat({ label, value }) {
       <div className="ng-stat-v">{value}</div>
       <div className="ng-stat-l">{label}</div>
     </div>
+  )
+}
+
+/**
+ * The "StreamKnockerz Friends" spotlight tile: a random streamer from the season
+ * leaderboard, each time the slot comes around (the key={promoIndex} remount
+ * above triggers a fresh fetch per activation). Background is the streamer's
+ * channel banner, zoomed to fit and darkened; foreground is their avatar, name,
+ * Twitch URL, score, and the episode that earned it.
+ */
+function FriendsTile() {
+  const [friend, setFriend] = useState(null)
+  useEffect(() => {
+    let live = true
+    fetch(api() + '/public/friend')
+      .then(r => (r.ok ? r.json() : null))
+      .then(f => { if (live && f && f.twitchLogin) setFriend(f) })
+      .catch(() => { /* the tile keeps its invitation copy */ })
+    return () => { live = false }
+  }, [])
+
+  return (
+    <>
+      {friend?.bannerUrl && (
+        <img className="ng-friend-banner" src={friend.bannerUrl} alt="" referrerPolicy="no-referrer"
+          onError={e => { e.currentTarget.style.display = 'none' }} />
+      )}
+      <div className="ng-promo-scrim strong" />
+      <div className="ng-friend-row">
+        {friend?.avatarUrl
+          ? <img className="ng-friend-avatar" src={friend.avatarUrl} alt="" referrerPolicy="no-referrer"
+              onError={e => { e.currentTarget.style.visibility = 'hidden' }} />
+          : <div className="ng-friend-avatar ng-friend-avatar-empty">
+              {(friend?.displayName || '?')[0]?.toUpperCase()}
+            </div>}
+        <div className="ng-friend-meta">
+          <div className="ng-promo-label">StreamKnockerz Friends</div>
+          {friend ? (
+            <>
+              <div className="ng-promo-title">{friend.displayName}</div>
+              <div className="ng-friend-url">Twitch.tv/{friend.twitchLogin}</div>
+              <div className="ng-friend-stat">
+                Score {friend.totalScore} · Season {friend.season}, Episode {String(friend.episodeNumber).padStart(2, '0')}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="ng-promo-title">Could be you</div>
+              <div className="ng-promo-tag">Play the show and land on this board.</div>
+            </>
+          )}
+        </div>
+      </div>
+    </>
   )
 }
 

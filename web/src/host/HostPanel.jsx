@@ -409,7 +409,7 @@ function CandidatesCard({ candidates }) {
  */
 function PromosCard({ toast }) {
   const [promos, setPromos] = useState(null)
-  const [form, setForm] = useState({ title: '', tag: '', imageUrl: '' })
+  const [form, setForm] = useState({ title: '', tag: '', imageUrl: '', spotlight: false })
   const [busy, setBusy] = useState(false)
 
   const load = async () => {
@@ -443,7 +443,7 @@ function PromosCard({ toast }) {
     if (!form.title.trim()) { toast('A promo needs a title.'); return }
     await run(async () => {
       await post('/promos', form)
-      setForm({ title: '', tag: '', imageUrl: '' })
+      setForm({ title: '', tag: '', imageUrl: '', spotlight: false })
     }, 'Promo added — it joins the end of the rotation.')
   }
 
@@ -462,7 +462,7 @@ function PromosCard({ toast }) {
             <div key={p.id} className={'hp-promo' + (p.active ? '' : ' off')}>
               <span className="hp-promo-n">{i + 1}</span>
               <span className="hp-promo-main">
-                <span className="hp-promo-title">{p.title}{p.imageUrl ? ' 🖼' : ''}</span>
+                <span className="hp-promo-title">{p.title}{p.imageUrl ? ' 🖼' : ''}{p.spotlight ? ' 🎲' : ''}</span>
                 {p.tag && <span className="hp-promo-tag">{p.tag}</span>}
               </span>
               <span className="hp-promo-actions">
@@ -484,6 +484,11 @@ function PromosCard({ toast }) {
           onChange={e => setForm(f => ({ ...f, tag: e.target.value }))} />
         <input className="hp-input" placeholder="Image URL (optional — dresses the tile)" value={form.imageUrl}
           onChange={e => setForm(f => ({ ...f, imageUrl: e.target.value }))} />
+        <label className="hp-check">
+          <input type="checkbox" checked={form.spotlight}
+            onChange={e => setForm(f => ({ ...f, spotlight: e.target.checked }))} />
+          Friends spotlight — features a random streamer from the season board (title shown on the tile)
+        </label>
         <button className="hp-btn primary wide" disabled={busy} onClick={add}>Add promo</button>
       </div>
     </div>

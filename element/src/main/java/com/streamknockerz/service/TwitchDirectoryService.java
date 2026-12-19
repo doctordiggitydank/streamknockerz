@@ -100,6 +100,34 @@ public class TwitchDirectoryService {
     }
 
     /**
+     * The channel's banner image URL, best-effort: scraped from the profile page's
+     * embedded channel data ("bannerImageURL"), cached in-process storage like the
+     * profile (banners change rarely). Returns null when unknown — the Friends
+     * tile then falls back to its gradient background.
+     */
+    public String bannerOf(final String twitchLogin) {
+        if (twitchLogin == null) return null;
+        final String login = twitchLogin.trim().toLowerCase();
+        final String cacheKey = "banner:" + login;
+        final var cached = database.getCollection("sk_twitch_cache")
+                .find(new org.bson.Document("_id", cacheKey)).first();
+        if (cached != null) return cached.getString("bannerUrl");
+        final String html = fetchProfilePage(login);
+        if (html == null) return null;
+        final String banner = firstMatch(html, "\"bannerImageURL\":\"([^\"]+)\"");
+        if (banner == null) return null;
+        final String url = banner.replace("\\u002F", "/");
+        try {
+            database.getCollection("sk_twitch_cache").insertOne(new org.bson.Document()
+                    .append("_id", cacheKey)
+                    .append("bannerUrl", url));
+        } catch (final Exception e) {
+            logger.debug("Twitch banner cache write failed for {}: {}", login, e.toString());
+        }
+        return url;
+    }
+
+    /**
      * True when the channel is live right now, false when it isn't, null when
      * unknown (scrape failed or the page's shape changed). Always best-effort.
      */

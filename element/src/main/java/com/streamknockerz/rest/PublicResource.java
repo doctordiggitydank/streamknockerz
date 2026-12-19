@@ -67,6 +67,15 @@ public class PublicResource {
         return promoService().active();
     }
 
+    @GET
+    @Path("/friend")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "A random friend from the season board",
+            description = "One leaderboard episode at random for the 'StreamKnockerz Friends' spotlight: streamer, banner, score, and episode. Different streamer on consecutive calls.")
+    public Map<String, Object> friend() {
+        return statsService().randomFriend();
+    }
+
     @POST
     @Path("/signup")
     @Produces(MediaType.APPLICATION_JSON)

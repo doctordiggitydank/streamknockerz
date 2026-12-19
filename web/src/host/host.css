@@ -99,6 +99,9 @@ body {
   color: inherit; border-radius: 10px; padding: 9px 12px; font-size: 14px; font-family: inherit; }
 .hp-input::placeholder { color: rgba(244,242,251,0.4); }
 .hp-input:focus { outline: none; border-color: var(--gb0); }
+.hp-check { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--ink-dim);
+  cursor: pointer; line-height: 1.4; }
+.hp-check input { margin-top: 2px; accent-color: var(--hot); }
 .hp-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .hp-btn-grid .hp-btn.primary { grid-column: span 1; }
 

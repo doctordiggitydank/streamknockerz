@@ -63,7 +63,7 @@ public class StandardPromoService implements PromoService {
     }
 
     @Override
-    public Promo create(final String title, final String tag, final String imageUrl, final boolean active) {
+    public Promo create(final String title, final String tag, final String imageUrl, final boolean active, final boolean spotlight) {
         hostService.requireHost(userService.getCurrentUser());
         final String cleanTitle = requireTitle(title);
         int nextOrder = 0;
@@ -76,19 +76,21 @@ public class StandardPromoService implements PromoService {
                 .append("title", cleanTitle)
                 .append("tag", blankToNull(tag))
                 .append("imageUrl", blankToNull(imageUrl))
-                .append("active", active);
+                .append("active", active)
+                .append("spotlight", spotlight);
         database.getCollection(COLLECTION).insertOne(doc);
         return fromDoc(doc);
     }
 
     @Override
-    public Promo update(final String id, final String title, final String tag, final String imageUrl, final Boolean active) {
+    public Promo update(final String id, final String title, final String tag, final String imageUrl, final Boolean active, final Boolean spotlight) {
         hostService.requireHost(userService.getCurrentUser());
         final var updates = new ArrayList<org.bson.conversions.Bson>();
         if (title != null) updates.add(Updates.set("title", requireTitle(title)));
         if (tag != null) updates.add(Updates.set("tag", blankToNull(tag)));
         if (imageUrl != null) updates.add(Updates.set("imageUrl", blankToNull(imageUrl)));
         if (active != null) updates.add(Updates.set("active", active));
+        if (spotlight != null) updates.add(Updates.set("spotlight", spotlight));
         if (updates.isEmpty()) throw new InvalidDataException("Nothing to update.");
         var updated = database.getCollection(COLLECTION)
                 .findOneAndUpdate(Filters.eq("id", id), Updates.combine(updates));
@@ -152,7 +154,8 @@ public class StandardPromoService implements PromoService {
                 doc.getString("title"),
                 doc.getString("tag"),
                 doc.getString("imageUrl"),
-                doc.getBoolean("active", true)
+                doc.getBoolean("active", true),
+                doc.getBoolean("spotlight", false)
         );
     }
 

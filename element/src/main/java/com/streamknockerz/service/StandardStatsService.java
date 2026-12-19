@@ -21,11 +21,19 @@ public class StandardStatsService implements StatsService {
 
     private final MongoDatabase database;
     private final QuestionService questionService;
+    private final TwitchDirectoryService twitchDirectory;
+
+    /** The previous Friends pick — consecutive spotlight slots never repeat a streamer. */
+    private volatile String lastFriendLogin;
 
     @Inject
-    public StandardStatsService(final MongoDatabase database, final QuestionService questionService) {
+    public StandardStatsService(
+            final MongoDatabase database,
+            final QuestionService questionService,
+            final TwitchDirectoryService twitchDirectory) {
         this.database = database;
         this.questionService = questionService;
+        this.twitchDirectory = twitchDirectory;
     }
 
     @Override
@@ -111,6 +119,35 @@ public class StandardStatsService implements StatsService {
         stats.put("topScore", top);
         stats.put("topGuest", topGuest);
         return stats;
+    }
+
+    @Override
+    public Map<String, Object> randomFriend() {
+        final var rows = leaderboard(questionService.currentSeason());
+        if (rows.isEmpty()) return Map.of();
+
+        // Random, but never the same streamer twice in a row when the board can
+        // offer a different one — the spotlight slot comes around every cycle.
+        final var random = java.util.concurrent.ThreadLocalRandom.current();
+        LeaderboardEntry pick = rows.get(random.nextInt(rows.size()));
+        if (rows.size() > 1) {
+            for (int tries = 0; tries < 8 && pick.twitchLogin() != null
+                    && pick.twitchLogin().equals(lastFriendLogin); tries++) {
+                pick = rows.get(random.nextInt(rows.size()));
+            }
+        }
+        lastFriendLogin = pick.twitchLogin();
+
+        final Map<String, Object> friend = new LinkedHashMap<>();
+        friend.put("displayName", pick.displayName());
+        friend.put("twitchLogin", pick.twitchLogin());
+        friend.put("twitchUrl", "https://www.twitch.tv/" + pick.twitchLogin());
+        friend.put("avatarUrl", pick.imageUrl());
+        friend.put("bannerUrl", twitchDirectory.bannerOf(pick.twitchLogin()));
+        friend.put("totalScore", pick.totalScore());
+        friend.put("season", pick.season());
+        friend.put("episodeNumber", pick.episodeNumber());
+        return friend;
     }
 
 }

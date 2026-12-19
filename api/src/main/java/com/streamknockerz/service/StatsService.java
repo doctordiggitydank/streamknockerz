@@ -23,4 +23,12 @@ public interface StatsService {
     /** All-time show stats for the NonGame bar: episodes, guests, points, top score. */
     Map<String, Object> showStats();
 
+    /**
+     * A random streamer from the current season's leaderboard for the
+     * "StreamKnockerz Friends" promo — one episode's row, with their Twitch banner
+     * resolved best-effort. Consecutive calls avoid repeating the same streamer.
+     * Empty map when the season has no episodes yet.
+     */
+    Map<String, Object> randomFriend();
+
 }
