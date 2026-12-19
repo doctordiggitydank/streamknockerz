@@ -100,6 +100,7 @@ export function HostPanel() {
             <CandidatesCard candidates={candidates} />
             <SetupCard state={state} status={status} act={act} loadStatus={loadStatus} toast={showToast} />
             <ObsCard barUrl={barUrl} toast={showToast} />
+            <PromosCard toast={showToast} />
           </section>
 
           <section className="hp-column hp-mid">
@@ -110,7 +111,6 @@ export function HostPanel() {
           <section className="hp-column hp-right">
             <ScoreCard state={state} act={act} />
             <ChatCard login={status.twitchLogin} />
-            <PromosCard toast={showToast} />
           </section>
         </main>
       )}

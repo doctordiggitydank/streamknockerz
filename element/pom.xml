@@ -7,11 +7,11 @@
     <parent>
         <groupId>com.streamknockerz</groupId>
         <artifactId>parent</artifactId>
-        <version>1.0.22</version>
+        <version>1.0.23</version>
     </parent>
 
     <artifactId>element</artifactId>
-    <version>1.0.22</version>
+    <version>1.0.23</version>
 
     <name>StreamKnockerz Element</name>
     <description>The game brain, REST API, and static surfaces (Stream Bar + Host Panel) for StreamKnockerz.</description>

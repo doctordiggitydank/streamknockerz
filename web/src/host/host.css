@@ -150,7 +150,8 @@ body {
 .hp-candidate.live { border-color: #2bbb24; background: rgba(43, 187, 36, 0.1); }
 .hp-live { color: #7dff70; font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
 
-.hp-chat { width: 100%; height: 420px; border: 1px solid var(--edge); border-radius: 12px;
+/* Operator direction: 3x the original 420px frame — the chat is the show's live pulse. */
+.hp-chat { width: 100%; height: 1260px; border: 1px solid var(--edge); border-radius: 12px;
   background: rgba(0,0,0,0.4); margin-top: 6px; }
 .hp-card.chat { display: flex; flex-direction: column; }
 
