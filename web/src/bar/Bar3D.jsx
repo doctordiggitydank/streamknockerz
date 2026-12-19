@@ -100,6 +100,11 @@ export function FloatingLogo() {
       'models/3dlogoforweb.glb',
       (gltf) => {
         const model = gltf.scene
+        // The GLB is authored lying flat — top surface aimed straight up, so the
+        // camera was staring at its underside. Pitch it +90° so the top surface
+        // faces the viewer (operator fix, 2026-12-19).
+        model.rotation.x = Math.PI / 2
+        model.updateMatrixWorld(true)
         const box = new THREE.Box3().setFromObject(model)
         const size = new THREE.Vector3()
         const center = new THREE.Vector3()
