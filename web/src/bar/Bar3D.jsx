@@ -122,9 +122,9 @@ export function FloatingLogo() {
   }, (scene, camera, dt, t) => {
     const g = groupRef.current
     if (g) {
-      g.rotation.y = Math.sin(t * 0.45) * 0.35   // sway, never a full turn
-      g.rotation.x = Math.sin(t * 0.8) * 0.10    // whisper of tilt
-      g.position.y = Math.sin(t * 1.1) * 0.16    // the hover bob
+      g.rotation.y = Math.sin(t * 0.45) * 0.16   // sway, never a full turn (subtle, per operator)
+      g.rotation.x = Math.sin(t * 0.8) * 0.05    // whisper of tilt
+      g.position.y = Math.sin(t * 1.1) * 0.08    // the hover bob (subtle, per operator)
     }
   }, [])
   return <canvas ref={ref} width={700} height={290} className="three-canvas ng-logo3d" />
