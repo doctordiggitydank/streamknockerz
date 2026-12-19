@@ -15,6 +15,17 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: transparent; }
 
+/* Rushford Clean — the operator-supplied show font (closest to the logo lettering).
+   Display/script face: no synthetic bolding, normal tracking. font-display: block
+   keeps OBS from flashing the fallback on load. */
+@font-face {
+  font-family: 'Rushford';
+  src: url('./fonts/RUSHFORDCLEAN-RGZ89.OTF') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
 body, .sk-root {
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--ink);
@@ -25,10 +36,13 @@ body, .sk-root {
 
 /* ============================================================ Stream Bar */
 
-.sk-root { width: 100vw; height: 500px; overflow: hidden; }
+/* The bar is OPAQUE by design (operator direction, 2026-12-19): a dark space base
+   with a subtle drifting/twinkling starfield behind every mode's palette washes. */
+.sk-root { width: 100vw; height: 500px; overflow: hidden; background: #060412; }
 .sk-canvas { width: 2560px; height: 500px; transform-origin: top left; position: relative; }
 .sk-canvas-inner { width: 2560px; height: 500px; position: absolute; top: 0; left: 0; }
 .sk-fill { position: absolute; inset: 0; overflow: hidden; }
+.sk-starfield { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .sk-transition-holder { position: absolute; inset: 0; }
 .sk-canvas-inner.transition { will-change: transform; }
@@ -36,28 +50,31 @@ body, .sk-root {
 
 .sk-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
 .sk-brand {
-  font-weight: 900; font-size: 84px; letter-spacing: -0.03em;
+  font-family: 'Rushford', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-weight: normal; letter-spacing: normal; font-size: 92px;
   background: linear-gradient(95deg, var(--c0), var(--cHot));
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 4px 22px var(--panelStrong));
 }
-.sk-brand.small { font-size: 44px; }
+.sk-brand.small { font-size: 52px; }
 .sk-sub { color: var(--ink-dim); font-size: 26px; }
 
 /* ------------------------------------------------------------- NonGame */
 
 .nongame { display: grid; grid-template-columns: 760px 1fr 700px; gap: 28px;
   padding: 36px 48px;
+  /* translucent palette washes over the shared opaque starfield base */
   background:
     radial-gradient(1200px 500px at 8% -40%, var(--panel), transparent 70%),
     radial-gradient(1000px 500px at 100% 130%, var(--panelStrong), transparent 72%),
-    linear-gradient(180deg, rgba(10, 6, 18, 0.92), rgba(10, 6, 18, 0.97));
+    linear-gradient(180deg, rgba(10, 6, 18, 0.30), rgba(10, 6, 18, 0.45));
   border-top: 4px solid var(--edge);
 }
 .ng-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.ng-brand { display: flex; align-items: center; gap: 22px; }
-.ng-logo { width: 130px; height: 130px; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6)); }
-.ng-title { font-size: 64px; font-weight: 900; letter-spacing: -0.02em;
+.ng-brand { display: flex; align-items: center; gap: 26px; }
+.ng-logo { width: 200px; height: 200px; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6)); }
+.ng-title { font-family: 'Rushford', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-weight: normal; letter-spacing: normal; font-size: 78px;
   background: linear-gradient(95deg, var(--c0), var(--cHot));
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ng-tag { color: var(--ink-dim); font-size: 24px; max-width: 560px; }
@@ -77,11 +94,12 @@ body, .sk-root {
 .ng-promo-tag { font-size: 28px; color: var(--ink-dim); }
 
 .ng-right { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.ng-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+/* Episodes + Guests only (operator direction, 2026-12-19) — two roomy tiles */
+.ng-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .ng-stat { background: var(--panel); border: 1px solid var(--edge); border-radius: 14px;
-  padding: 14px 16px; text-align: center; }
-.ng-stat-v { font-size: 34px; font-weight: 900; color: var(--cHot); }
-.ng-stat-l { font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+  padding: 20px 18px; text-align: center; }
+.ng-stat-v { font-size: 52px; font-weight: 900; color: var(--cHot); }
+.ng-stat-l { font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); }
 .ng-board { flex: 1; min-height: 0; display: flex; flex-direction: column;
   background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
 .ng-board-head { padding: 10px 18px; font-size: 18px; letter-spacing: 0.18em; text-transform: uppercase;
@@ -100,7 +118,7 @@ body, .sk-root {
 .lobby { display: grid; grid-template-columns: 900px 1fr 560px; padding: 30px 48px; gap: 24px;
   background:
     radial-gradient(1100px 460px at 95% 50%, var(--panelStrong), transparent 70%),
-    linear-gradient(180deg, rgba(8, 5, 14, 0.94), rgba(8, 5, 14, 0.97));
+    linear-gradient(180deg, rgba(8, 5, 14, 0.30), rgba(8, 5, 14, 0.45));
   border-top: 4px solid var(--edge);
 }
 .lobby-left { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
@@ -140,7 +158,7 @@ body, .sk-root {
 .segment { display: flex; flex-direction: column;
   background:
     radial-gradient(1000px 400px at 12% -30%, var(--panel), transparent 70%),
-    linear-gradient(180deg, rgba(8, 5, 14, 0.94), rgba(8, 5, 14, 0.98));
+    linear-gradient(180deg, rgba(8, 5, 14, 0.30), rgba(8, 5, 14, 0.45));
   border-top: 4px solid var(--edge); }
 .seg-timerbar { height: 10px; width: 100%; background: rgba(255,255,255,0.08); }
 .seg-timerbar-fill { height: 100%; background: linear-gradient(90deg, var(--c0), var(--cHot));
@@ -192,7 +210,7 @@ body, .sk-root {
 
 .countdown { display: flex; align-items: center; justify-content: center; gap: 60px;
   background: radial-gradient(900px 420px at 50% 120%, var(--panelStrong), transparent 70%),
-  linear-gradient(180deg, rgba(8, 5, 14, 0.95), rgba(8, 5, 14, 0.98)); }
+  linear-gradient(180deg, rgba(8, 5, 14, 0.30), rgba(8, 5, 14, 0.45)); }
 .cd-number { font-size: 300px; font-weight: 900; line-height: 1;
   background: linear-gradient(180deg, var(--cHot), var(--c0));
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -205,7 +223,7 @@ body, .sk-root {
 .celebration { display: flex; align-items: center; justify-content: center;
   background:
     radial-gradient(1400px 500px at 50% -60%, var(--panelStrong), transparent 70%),
-    linear-gradient(180deg, rgba(8, 5, 14, 0.95), rgba(8, 5, 14, 0.98)); }
+    linear-gradient(180deg, rgba(8, 5, 14, 0.30), rgba(8, 5, 14, 0.45)); }
 .fireworks { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cele-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .cele-score-label { font-size: 22px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--cHot); font-weight: 800; }

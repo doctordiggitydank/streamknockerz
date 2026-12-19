@@ -4,6 +4,7 @@ import { applyPalette, paletteFor, SEGMENT_LABEL, PALETTES } from '../shared/pal
 import { play, setTickTock, primeAudio } from '../shared/sound.js'
 import { LogoScene, PepperScene } from './Bar3D.jsx'
 import { Fireworks } from './Fireworks.jsx'
+import { Starfield } from './Starfield.jsx'
 import { PROMOS, TIMED_ORDER } from './constants.js'
 
 /**
@@ -68,6 +69,7 @@ export function Bar() {
   return (
     <div ref={rootRef} className="sk-root" data-testid="bar">
       <div className="sk-canvas" style={{ transform: `scale(${scale})` }}>
+        <Starfield />
         {content}
       </div>
     </div>
@@ -162,8 +164,6 @@ function NonGame({ state }) {
         <div className="ng-stats">
           <Stat label="Episodes" value={stats?.episodes ?? '—'} />
           <Stat label="Guests" value={stats?.guests ?? '—'} />
-          <Stat label="Points" value={stats?.pointsAwarded ?? '—'} />
-          <Stat label="Top score" value={stats?.topScore ?? '—'} />
         </div>
         <LeaderboardScroller rows={board} />
       </div>
