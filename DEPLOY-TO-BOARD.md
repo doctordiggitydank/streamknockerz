@@ -18,12 +18,12 @@ Built `.elm` (~13.4 MB, includes the Blender GLBs + all SFX + the show font),
 published in this repo's `maven-repo` branch as a Maven-layout repository:
 
 - **Browser download (for the dashboard upload):**
-  https://raw.githubusercontent.com/doctordiggitydank/streamknockerz/maven-repo/maven-layout/com/streamknockerz2/element/elm/element-elm.1.0.23.elm
-- **Coordinate (for the API path):** `com.streamknockerz2:element:1.0.23.elm:elm`
+  https://raw.githubusercontent.com/doctordiggitydank/streamknockerz/maven-repo/maven-layout/com/streamknockerz2/element/elm/element-elm.1.0.24.elm
+- **Coordinate (for the API path):** `com.streamknockerz2:element:1.0.24.elm:elm`
 - **Repository URL (for the API path):**
   `https://raw.githubusercontent.com/doctordiggitydank/streamknockerz/maven-repo/maven-layout`
 
-Verify the download: SHA-1 = `c60d1dba7abc7c9e716f1e8ed82a9ef541a36397`.
+Verify the download: SHA-1 = `00eca4ee5697890c95c6e989021ede9ff4520e1a`.
 
 ---
 

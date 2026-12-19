@@ -165,8 +165,8 @@ function NonGame({ state }) {
       </div>
       <div className="ng-right">
         <div className="ng-stats">
-          <Stat label="Episodes" value={stats?.episodes ?? '—'} />
-          <Stat label="Guests" value={stats?.guests ?? '—'} />
+          <Stat label="Episodes this season" value={stats?.episodes ?? '—'} />
+          <Stat label="Guests this season" value={stats?.guests ?? '—'} />
         </div>
         <LeaderboardScroller rows={board} />
       </div>

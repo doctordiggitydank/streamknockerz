@@ -83,13 +83,18 @@ public class StandardStatsService implements StatsService {
 
     @Override
     public Map<String, Object> showStats() {
+        // The bar's NonGame tiles report THIS SEASON (operator labels: "Episodes
+        // this season" / "Guests this season") — scoped to the current season,
+        // matching the per-season leaderboard and guest eligibility.
+        final int season = questionService.currentSeason();
+        final var seasonFilter = Filters.eq("season", season);
         final var collection = database.getCollection(StandardGameStateService.EPISODES_COLLECTION);
-        final long episodes = collection.countDocuments();
-        final long guests = collection.distinct("guest.twitchLogin", String.class).into(new ArrayList<>()).size();
+        final long episodes = collection.countDocuments(seasonFilter);
+        final long guests = collection.distinct("guest.twitchLogin", seasonFilter, String.class).into(new ArrayList<>()).size();
         long points = 0;
         long top = 0;
         String topGuest = null;
-        for (final var doc : collection.find()) {
+        for (final var doc : collection.find(seasonFilter)) {
             final int score = doc.getInteger("totalScore", 0);
             points += score;
             if (score > top) {
@@ -99,6 +104,7 @@ public class StandardStatsService implements StatsService {
             }
         }
         final Map<String, Object> stats = new LinkedHashMap<>();
+        stats.put("season", season);
         stats.put("episodes", episodes);
         stats.put("guests", guests);
         stats.put("pointsAwarded", points);

@@ -54,7 +54,7 @@ public class PublicResource {
     @GET
     @Path("/showstats")
     @Produces(MediaType.APPLICATION_JSON)
-    @Operation(summary = "All-time show stats", description = "What rotates through the bar's NonGame mode.")
+    @Operation(summary = "This season's show stats", description = "What the bar's NonGame tiles display: episodes and guests this season.")
     public Map<String, Object> showStats() {
         return statsService().showStats();
     }
