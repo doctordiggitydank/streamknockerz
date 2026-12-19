@@ -97,9 +97,9 @@ export function HostPanel() {
       {status?.isHost && (
         <main className="hp-main">
           <section className="hp-column hp-left">
-            <ObsCard barUrl={barUrl} toast={showToast} />
-            <SetupCard state={state} status={status} act={act} loadStatus={loadStatus} toast={showToast} />
             <CandidatesCard candidates={candidates} />
+            <SetupCard state={state} status={status} act={act} loadStatus={loadStatus} toast={showToast} />
+            <ObsCard barUrl={barUrl} toast={showToast} />
           </section>
 
           <section className="hp-column hp-mid">
@@ -109,8 +109,8 @@ export function HostPanel() {
 
           <section className="hp-column hp-right">
             <ScoreCard state={state} act={act} />
-            <PromosCard toast={showToast} />
             <ChatCard login={status.twitchLogin} />
+            <PromosCard toast={showToast} />
           </section>
         </main>
       )}
