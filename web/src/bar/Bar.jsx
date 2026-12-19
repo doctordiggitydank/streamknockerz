@@ -202,7 +202,9 @@ function LeaderboardScroller({ rows }) {
 
 function api() {
   const p = new URLSearchParams(location.search)
-  return (p.get('api') || '/element/streamknockerz/rest/api')
+  // The board's legacy serve-prefix mount wins over the element's rs.root — same
+  // priority rule as the shared chunk's API_BASE and the website's SK_API.
+  return (p.get('api') || '/app/rest/streamknockerz')
 }
 
 // -------------------------------------------------------------------- Lobby

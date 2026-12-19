@@ -1,8 +1,11 @@
 // The REST root of the StreamKnockerz element. Same origin as the whole Dank
 // Productions board, so the site's shared Twitch session (localStorage key
-// ftm.sessionSecret) works here without any extra flow. ?api= overrides for dev.
+// ftm.sessionSecret) works here without any extra flow. The board's legacy
+// serve-prefix mount WINS over this element's rs.root (same ElementPathResolver
+// priority the website's SK_API fix documents) — so the default is the path the
+// element actually serves. ?api= overrides for dev.
 const params = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams()
-export const API_BASE = params.get('api') || '/element/streamknockerz/rest/api'
+export const API_BASE = params.get('api') || '/app/rest/streamknockerz'
 
 const STORAGE_SECRET = 'ftm.sessionSecret'
 const STORAGE_USER = 'ftm.user'
