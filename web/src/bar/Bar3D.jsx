@@ -85,6 +85,46 @@ export function LogoScene() {
   return <canvas ref={ref} width={460} height={460} className="three-canvas" />
 }
 
+/**
+ * NonGame's brand mark: the same 3D logo, but FLOATING IN PLACE instead of
+ * spinning — a slow hover bob, a gentle yaw sway that never turns fully around,
+ * and a whisper of tilt (operator direction, 2026-12-19).
+ */
+export function FloatingLogo() {
+  const groupRef = useRef(null)
+  const ref = useThreeScene(700, 290, (scene) => {
+    const group = new THREE.Group()
+    scene.add(group)
+    groupRef.current = group
+    new GLTFLoader().load(
+      'models/3dlogoforweb.glb',
+      (gltf) => {
+        const model = gltf.scene
+        const box = new THREE.Box3().setFromObject(model)
+        const size = new THREE.Vector3()
+        const center = new THREE.Vector3()
+        box.getSize(size)
+        box.getCenter(center)
+        const scale = 5.6 / Math.max(size.x, size.y, size.z)
+        model.scale.setScalar(scale)
+        model.position.sub(center.clone().multiplyScalar(scale))
+        group.add(model)
+      },
+      undefined,
+      () => { /* the show goes on without the logo */ },
+    )
+    return () => { groupRef.current = null }
+  }, (scene, camera, dt, t) => {
+    const g = groupRef.current
+    if (g) {
+      g.rotation.y = Math.sin(t * 0.45) * 0.35   // sway, never a full turn
+      g.rotation.x = Math.sin(t * 0.8) * 0.10    // whisper of tilt
+      g.position.y = Math.sin(t * 1.1) * 0.16    // the hover bob
+    }
+  }, [])
+  return <canvas ref={ref} width={700} height={290} className="three-canvas ng-logo3d" />
+}
+
 const RATING_COLORS = {
   MILD: 0x2bbb24,      // green body
   SPICY: 0xc21515,     // red body (the shipped default)

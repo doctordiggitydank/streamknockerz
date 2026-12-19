@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useGameState } from '../shared/useGameState.js'
 import { applyPalette, paletteFor, SEGMENT_LABEL, PALETTES } from '../shared/palettes.js'
 import { play, setTickTock, primeAudio } from '../shared/sound.js'
-import { LogoScene, PepperScene } from './Bar3D.jsx'
+import { LogoScene, PepperScene, FloatingLogo } from './Bar3D.jsx'
 import { Fireworks } from './Fireworks.jsx'
 import { Starfield } from './Starfield.jsx'
 import { PROMOS, TIMED_ORDER } from './constants.js'
@@ -143,7 +143,7 @@ function NonGame({ state }) {
     <div className="sk-fill nongame">
       <div className="ng-left">
         <div className="ng-brand">
-          <img src="img/showlogo.png" alt="" className="ng-logo" />
+          <FloatingLogo />
         </div>
         <div className="ng-what">
           <span className="ng-what-head">What is this?</span> The StreamKnockerz knock on a live channel with StreamTogether and put the streamer through six wild rounds! Trivia, Gossip, and more! It only takes fifteen minutes! Want on? Sign up at StreamKnockerz.com

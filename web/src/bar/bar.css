@@ -71,11 +71,10 @@ body, .sk-root {
   border-top: 4px solid var(--edge);
 }
 .ng-left { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
-/* The logo IS the brand and the sizing priority (operator direction): height-driven
-   box on the trimmed 2.23-ratio art. Centered over the what-is box (operator direction). */
-.ng-brand { display: flex; flex-direction: column; align-items: center; }
-.ng-logo { height: 255px; width: auto; object-fit: contain;
-  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6)); }
+/* The 3D logo floats in place as the brand (operator direction): fixed-size canvas,
+   centered over the what-is box. The flat PNG stays as the fallback brand art. */
+.ng-brand { display: flex; justify-content: center; }
+.ng-brand .ng-logo3d { width: 700px; height: 290px; }
 .ng-what { font-size: 20px; line-height: 1.45; color: var(--ink-dim);
   background: var(--panel); border: 1px solid var(--edge); border-radius: var(--radius);
   padding: 12px 20px; }
