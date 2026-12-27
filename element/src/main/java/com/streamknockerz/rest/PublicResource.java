@@ -4,6 +4,7 @@ import com.streamknockerz.StreamKnockerzApplication;
 import com.streamknockerz.service.PromoService;
 import com.streamknockerz.service.SignupService;
 import com.streamknockerz.service.StatsService;
+import com.streamknockerz.service.TwitchDirectoryService;
 import com.streamknockerz.service.model.Candidate;
 import com.streamknockerz.service.model.EpisodeSummary;
 import com.streamknockerz.service.model.LeaderboardEntry;
@@ -20,6 +21,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -74,6 +76,29 @@ public class PublicResource {
             description = "One leaderboard episode at random for the 'StreamKnockerz Friends' spotlight: streamer, banner, score, and episode. Different streamer on consecutive calls.")
     public Map<String, Object> friend() {
         return statsService().randomFriend();
+    }
+
+    @GET
+    @Path("/channel")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "A Twitch channel's public look",
+            description = "Display name, avatar, and banner for one login — the CHANNEL promos render from this. Best-effort: nulls mean the tile falls back to its text styling.")
+    public Map<String, Object> channel(@QueryParam("login") final String login) {
+        final Map<String, Object> out = new LinkedHashMap<>();
+        final var profile = twitchDirectory().profile(login);
+        if (profile != null) {
+            out.put("displayName", profile.displayName());
+            out.put("avatarUrl", profile.imageUrl());
+        }
+        out.put("twitchLogin", login == null ? null : login.trim().toLowerCase());
+        out.put("twitchUrl", login == null ? null : "https://www.twitch.tv/" + login.trim().toLowerCase());
+        out.put("bannerUrl", twitchDirectory().bannerOf(login));
+        return out;
+    }
+
+    private TwitchDirectoryService twitchDirectory() {
+        return ElementSupplier.getElementLocal(PublicResource.class).get()
+                .getServiceLocator().getInstance(TwitchDirectoryService.class);
     }
 
     @POST

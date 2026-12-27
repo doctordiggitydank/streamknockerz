@@ -160,12 +160,14 @@ function NonGame({ state }) {
       <div className="ng-promo" key={promoIndex} style={promo.imageUrl ? { backgroundImage: `url(${promo.imageUrl})` } : undefined}>
         {promo.spotlight
           ? <FriendsTile />
-          : <>
-              {promo.imageUrl && <div className="ng-promo-scrim" />}
-              <div className="ng-promo-label">Featured on the board</div>
-              <div className="ng-promo-title">{promo.title}</div>
-              <div className="ng-promo-tag">{promo.tag}</div>
-            </>}
+          : promo.channel
+            ? <ChannelTile login={promo.channel} fallbackTitle={promo.title} tag={promo.tag} />
+            : <>
+                {promo.imageUrl && <div className="ng-promo-scrim" />}
+                <div className="ng-promo-label">Featured on the board</div>
+                <div className="ng-promo-title">{promo.title}</div>
+                <div className="ng-promo-tag">{promo.tag}</div>
+              </>}
       </div>
       <div className="ng-right">
         <div className="ng-stats">
@@ -184,6 +186,46 @@ function Stat({ label, value }) {
       <div className="ng-stat-v">{value}</div>
       <div className="ng-stat-l">{label}</div>
     </div>
+  )
+}
+
+/**
+ * The CHANNEL promo tile: the Friends format for a FIXED streamer (operator
+ * direction, 2026-12-27) — their channel banner as the background, their avatar,
+ * their name, and their Twitch URL. The promo's own tagline stays as the sub-line.
+ */
+function ChannelTile({ login, fallbackTitle, tag }) {
+  const [channel, setChannel] = useState(null)
+  useEffect(() => {
+    let live = true
+    fetch(api() + '/public/channel?login=' + encodeURIComponent(login))
+      .then(r => (r.ok ? r.json() : null))
+      .then(c => { if (live) setChannel(c) })
+      .catch(() => { /* the tile keeps its text styling */ })
+    return () => { live = false }
+  }, [login])
+
+  const name = channel?.displayName || fallbackTitle
+  return (
+    <>
+      {channel?.bannerUrl && (
+        <img className="ng-friend-banner" src={channel.bannerUrl} alt="" referrerPolicy="no-referrer"
+          onError={e => { e.currentTarget.style.display = 'none' }} />
+      )}
+      <div className="ng-promo-scrim strong" />
+      <div className="ng-friend-row">
+        {channel?.avatarUrl
+          ? <img className="ng-friend-avatar" src={channel.avatarUrl} alt="" referrerPolicy="no-referrer"
+              onError={e => { e.currentTarget.style.visibility = 'hidden' }} />
+          : <div className="ng-friend-avatar ng-friend-avatar-empty">{name[0]?.toUpperCase()}</div>}
+        <div className="ng-friend-meta">
+          <div className="ng-promo-label">Featured on the board</div>
+          <div className="ng-promo-title">{name}</div>
+          <div className="ng-friend-url">Twitch.tv/{channel?.twitchLogin || login}</div>
+          {tag && <div className="ng-promo-tag">{tag}</div>}
+        </div>
+      </div>
+    </>
   )
 }
 

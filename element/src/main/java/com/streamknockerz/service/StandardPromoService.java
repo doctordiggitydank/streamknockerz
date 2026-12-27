@@ -63,7 +63,7 @@ public class StandardPromoService implements PromoService {
     }
 
     @Override
-    public Promo create(final String title, final String tag, final String imageUrl, final boolean active, final boolean spotlight) {
+    public Promo create(final String title, final String tag, final String imageUrl, final boolean active, final boolean spotlight, final String channel) {
         hostService.requireHost(userService.getCurrentUser());
         final String cleanTitle = requireTitle(title);
         int nextOrder = 0;
@@ -77,13 +77,14 @@ public class StandardPromoService implements PromoService {
                 .append("tag", blankToNull(tag))
                 .append("imageUrl", blankToNull(imageUrl))
                 .append("active", active)
-                .append("spotlight", spotlight);
+                .append("spotlight", spotlight)
+                .append("channel", blankToNull(channel));
         database.getCollection(COLLECTION).insertOne(doc);
         return fromDoc(doc);
     }
 
     @Override
-    public Promo update(final String id, final String title, final String tag, final String imageUrl, final Boolean active, final Boolean spotlight) {
+    public Promo update(final String id, final String title, final String tag, final String imageUrl, final Boolean active, final Boolean spotlight, final String channel) {
         hostService.requireHost(userService.getCurrentUser());
         final var updates = new ArrayList<org.bson.conversions.Bson>();
         if (title != null) updates.add(Updates.set("title", requireTitle(title)));
@@ -91,6 +92,7 @@ public class StandardPromoService implements PromoService {
         if (imageUrl != null) updates.add(Updates.set("imageUrl", blankToNull(imageUrl)));
         if (active != null) updates.add(Updates.set("active", active));
         if (spotlight != null) updates.add(Updates.set("spotlight", spotlight));
+        if (channel != null) updates.add(Updates.set("channel", blankToNull(channel)));
         if (updates.isEmpty()) throw new InvalidDataException("Nothing to update.");
         var updated = database.getCollection(COLLECTION)
                 .findOneAndUpdate(Filters.eq("id", id), Updates.combine(updates));
@@ -155,7 +157,8 @@ public class StandardPromoService implements PromoService {
                 doc.getString("tag"),
                 doc.getString("imageUrl"),
                 doc.getBoolean("active", true),
-                doc.getBoolean("spotlight", false)
+                doc.getBoolean("spotlight", false),
+                doc.getString("channel")
         );
     }
 

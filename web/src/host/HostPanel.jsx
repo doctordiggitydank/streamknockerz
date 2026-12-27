@@ -409,7 +409,7 @@ function CandidatesCard({ candidates }) {
  */
 function PromosCard({ toast }) {
   const [promos, setPromos] = useState(null)
-  const [form, setForm] = useState({ title: '', tag: '', imageUrl: '', spotlight: false })
+  const [form, setForm] = useState({ title: '', tag: '', imageUrl: '', spotlight: false, channel: '' })
   const [busy, setBusy] = useState(false)
 
   const load = async () => {
@@ -443,7 +443,7 @@ function PromosCard({ toast }) {
     if (!form.title.trim()) { toast('A promo needs a title.'); return }
     await run(async () => {
       await post('/promos', form)
-      setForm({ title: '', tag: '', imageUrl: '', spotlight: false })
+      setForm({ title: '', tag: '', imageUrl: '', spotlight: false, channel: '' })
     }, 'Promo added — it joins the end of the rotation.')
   }
 
@@ -462,7 +462,7 @@ function PromosCard({ toast }) {
             <div key={p.id} className={'hp-promo' + (p.active ? '' : ' off')}>
               <span className="hp-promo-n">{i + 1}</span>
               <span className="hp-promo-main">
-                <span className="hp-promo-title">{p.title}{p.imageUrl ? ' 🖼' : ''}{p.spotlight ? ' 🎲' : ''}</span>
+                <span className="hp-promo-title">{p.title}{p.imageUrl ? ' 🖼' : ''}{p.spotlight ? ' 🎲' : ''}{p.channel ? ' 📺' : ''}</span>
                 {p.tag && <span className="hp-promo-tag">{p.tag}</span>}
               </span>
               <span className="hp-promo-actions">
@@ -484,6 +484,8 @@ function PromosCard({ toast }) {
           onChange={e => setForm(f => ({ ...f, tag: e.target.value }))} />
         <input className="hp-input" placeholder="Image URL (optional — dresses the tile)" value={form.imageUrl}
           onChange={e => setForm(f => ({ ...f, imageUrl: e.target.value }))} />
+        <input className="hp-input" placeholder="Twitch channel login (optional — Friends-format tile with banner + avatar)" value={form.channel}
+          onChange={e => setForm(f => ({ ...f, channel: e.target.value }))} />
         <label className="hp-check">
           <input type="checkbox" checked={form.spotlight}
             onChange={e => setForm(f => ({ ...f, spotlight: e.target.checked }))} />
