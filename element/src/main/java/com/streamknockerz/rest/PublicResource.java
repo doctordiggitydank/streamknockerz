@@ -1,6 +1,7 @@
 package com.streamknockerz.rest;
 
 import com.streamknockerz.StreamKnockerzApplication;
+import com.streamknockerz.service.HostService;
 import com.streamknockerz.service.PromoService;
 import com.streamknockerz.service.SignupService;
 import com.streamknockerz.service.StatsService;
@@ -94,6 +95,20 @@ public class PublicResource {
         out.put("twitchUrl", login == null ? null : "https://www.twitch.tv/" + login.trim().toLowerCase());
         out.put("bannerUrl", twitchDirectory().bannerOf(login));
         return out;
+    }
+
+    @GET
+    @Path("/chatconfig")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "The Chat Display's channel",
+            description = "The permanent primary host's Twitch login — the standalone Chat Display browser source renders this channel's chat. Public: OBS loads it unsigned.")
+    public Map<String, Object> chatConfig() {
+        return Map.of("channel", hostService().primaryLogin());
+    }
+
+    private HostService hostService() {
+        return ElementSupplier.getElementLocal(PublicResource.class).get()
+                .getServiceLocator().getInstance(HostService.class);
     }
 
     private TwitchDirectoryService twitchDirectory() {

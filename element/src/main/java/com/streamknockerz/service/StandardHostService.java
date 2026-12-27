@@ -155,6 +155,11 @@ public class StandardHostService implements HostService {
     }
 
     @Override
+    public String primaryLogin() {
+        return primaryLogin;
+    }
+
+    @Override
     public HostStatus setSecondHost(final String login) {
         final User user = userService.getCurrentUser();
         if (!isPrimary(user)) {

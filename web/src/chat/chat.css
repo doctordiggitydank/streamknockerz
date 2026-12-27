@@ -1,0 +1,29 @@
+/* The Chat Display — exactly 660 x 820, no chrome (operator direction): the
+   Twitch chat embed fills the frame and nothing else is drawn. */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 660px;
+  height: 820px;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.chat-frame {
+  display: block;
+  width: 660px;
+  height: 820px;
+  border: none;
+}
+
+.chat-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: rgba(242, 251, 249, 0.65);
+  font-size: 20px;
+}

@@ -45,6 +45,12 @@ public interface HostService {
     boolean isLoginHost(String twitchLogin);
 
     /**
+     * The permanent primary host's Twitch login — public configuration, safe to
+     * serve anonymously (the Chat Display browser source needs it unsigned).
+     */
+    String primaryLogin();
+
+    /**
      * Resolves a typed-in Twitch login to a full guest profile (display name, channel
      * URL, profile picture) by reading Twitch's public profile page. Best effort:
      * failures degrade to a login-only guest, because a Twitch hiccup must never stop

@@ -186,19 +186,37 @@ function SignedOutCard({ onSignIn, toast }) {
 }
 
 function ObsCard({ barUrl, toast }) {
+  const chatUrl = `${location.origin}/app/static/streamknockerz/chat.html`
   return (
     <div className="hp-card">
-      <div className="hp-card-title">Game Bar — OBS Web Source</div>
-      <p className="hp-dim">2560 × 500 browser source. Add it as a <b>Browser</b> source in OBS at the bottom of your canvas; the palette rides the mode switch automatically.</p>
-      <div className="hp-obs-row">
-        <input className="hp-input" readOnly value={barUrl} onFocus={e => e.target.select()} />
-        <button className="hp-btn" onClick={() => {
-          navigator.clipboard?.writeText(barUrl).then(
-            () => toast('Bar URL copied — paste it into OBS.'),
-            () => toast('Copy failed — select the text manually.'),
-          )
-        }}>Copy</button>
-        <a className="hp-btn ghost" href={barUrl} target="_blank" rel="noreferrer">Open</a>
+      <div className="hp-card-title">OBS Web Sources</div>
+      <div className="hp-obs-block">
+        <div className="hp-obs-name">Game Bar — 2560 × 500</div>
+        <p className="hp-dim">Browser source at the bottom of your canvas; the palette rides the mode switch automatically.</p>
+        <div className="hp-obs-row">
+          <input className="hp-input" readOnly value={barUrl} onFocus={e => e.target.select()} />
+          <button className="hp-btn" onClick={() => {
+            navigator.clipboard?.writeText(barUrl).then(
+              () => toast('Bar URL copied — paste it into OBS.'),
+              () => toast('Copy failed — select the text manually.'),
+            )
+          }}>Copy</button>
+          <a className="hp-btn ghost" href={barUrl} target="_blank" rel="noreferrer">Open</a>
+        </div>
+      </div>
+      <div className="hp-obs-block">
+        <div className="hp-obs-name">Chat Display — 660 × 820</div>
+        <p className="hp-dim">Browser source showing your Twitch chat, nothing else. Frame is exactly 660 × 820; no border, no chrome.</p>
+        <div className="hp-obs-row">
+          <input className="hp-input" readOnly value={chatUrl} onFocus={e => e.target.select()} />
+          <button className="hp-btn" onClick={() => {
+            navigator.clipboard?.writeText(chatUrl).then(
+              () => toast('Chat Display URL copied — paste it into OBS.'),
+              () => toast('Copy failed — select the text manually.'),
+            )
+          }}>Copy</button>
+          <a className="hp-btn ghost" href={chatUrl} target="_blank" rel="noreferrer">Open</a>
+        </div>
       </div>
     </div>
   )

@@ -116,6 +116,8 @@ body {
 
 .hp-obs-row { display: flex; gap: 8px; margin-top: 8px; }
 .hp-obs-row .hp-input { flex: 1; font-family: ui-monospace, monospace; font-size: 13px; }
+.hp-obs-block + .hp-obs-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--edge); }
+.hp-obs-name { font-weight: 900; font-size: 15px; color: var(--hot); margin-bottom: 4px; }
 
 .hp-q { background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
   padding: 12px 14px; margin-top: 10px; }

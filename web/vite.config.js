@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         bar: resolve(__dirname, 'bar.html'),
         host: resolve(__dirname, 'host.html'),
+        chat: resolve(__dirname, 'chat.html'),
       },
     },
   },
