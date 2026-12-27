@@ -7,7 +7,7 @@
 
     <groupId>com.streamknockerz</groupId>
     <artifactId>parent</artifactId>
-    <version>1.0.30</version>
+    <version>1.0.31</version>
     <packaging>pom</packaging>
 
     <name>StreamKnockerz</name>

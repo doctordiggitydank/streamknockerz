@@ -46,8 +46,28 @@ export function setTickTock(active) {
   } catch { /* ignore */ }
 }
 
-/** Unlock audio on the first user interaction (OBS loads after one anyway). */
+/**
+ * Prime the show audio: warm every effect into the cache, and unlock playback
+ * SILENTLY on the first user gesture. The old primer played the point sting
+ * audibly — once on load and again on first click — which is the ding the
+ * operator heard on panel load (fixed 2026-12-27): priming must never be heard.
+ */
 export function primeAudio() {
-  try { el('point').play().then(a => {}).catch(() => {}) } catch { /* ignore */ }
-  window.addEventListener('pointerdown', () => { try { el('point').play().catch(() => {}) } catch {} }, { once: true })
+  try { Object.keys(FILES).forEach(key => el(key)) } catch { /* warm what we can */ }
+  window.addEventListener('pointerdown', () => {
+    try {
+      Object.keys(FILES).forEach(key => {
+        const a = el(key)
+        const wasVolume = a.volume
+        a.volume = 0
+        const p = a.play()
+        if (p) {
+          p.then(() => { a.pause(); a.currentTime = 0; a.volume = wasVolume })
+            .catch(() => { a.volume = wasVolume })
+        } else {
+          a.volume = wasVolume
+        }
+      })
+    } catch { /* never let audio kill the bar */ }
+  }, { once: true })
 }
