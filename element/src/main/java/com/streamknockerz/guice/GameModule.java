@@ -47,6 +47,11 @@ public class GameModule extends PrivateModule {
         // The concrete type is injected for the host-gate (requireHost).
         bind(StandardPromoService.class);
 
+        bind(TwitchDirectoryService.class);
+        // Exported: PublicResource resolves it through the service locator for
+        // the CHANNEL promos' /public/channel lookups.
+        expose(TwitchDirectoryService.class);
+
         // A concrete helper, not an exported service: reads Twitch's public profile
         // pages (display name, avatar, live-now flag) for the guest identity and the
         // knock candidates. No Helix credentials — those live in the platform's OIDC

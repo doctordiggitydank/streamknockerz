@@ -15,6 +15,7 @@
 @ElementService(SignupService.class)
 @ElementService(StatsService.class)
 @ElementService(PromoService.class)
+@ElementService(TwitchDirectoryService.class)
 @ElementDependency("dev.getelements.elements.sdk.dao")
 @ElementDependency("dev.getelements.elements.sdk.service")
 @ElementDependency("dev.getelements.elements.sdk.mongo")
@@ -39,6 +40,7 @@ import com.streamknockerz.service.PromoService;
 import com.streamknockerz.service.QuestionService;
 import com.streamknockerz.service.SignupService;
 import com.streamknockerz.service.StatsService;
+import com.streamknockerz.service.TwitchDirectoryService;
 import dev.getelements.elements.sdk.annotation.ElementDefinition;
 import dev.getelements.elements.sdk.annotation.ElementDependency;
 import dev.getelements.elements.sdk.annotation.ElementPackageRequest;
